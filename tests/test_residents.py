@@ -97,5 +97,70 @@ class TestTheRelationshipsListShowsAllOfSomeone(unittest.TestCase):
         self.assertEqual(rendering.render_relationships(con, st, 0), 0)
 
 
+class TestWhatTheySayFitsItsWindow(unittest.TestCase):
+    """Speech is written for the dialogue window. The counter's is sixteen
+    columns narrower, and wrapping a greeting there one line at a time left a
+    stub under every line too long for it: thirty of the fifty greetings the
+    twelve keepers have."""
+
+    def _keepers(self):
+        from hearthdelve.game import village
+        st = fresh_state(3)
+        for npc in _everyone():
+            shop = village.npc_shop(st, npc)
+            if shop:
+                yield npc, (68 if shop == "carpenter" else 56) - 4
+
+    def test_lines_that_fit_keep_their_own_breaks(self):
+        from hearthdelve.engine import ui
+        said = 'Marda presses a jam into your hands.\n"For a good friend. I mean it — take it."'
+        self.assertEqual(ui.wrap_prose(said, 52), said.split("\n"))
+
+    def test_a_greeting_too_wide_is_wrapped_afresh_not_line_by_line(self):
+        from hearthdelve.engine import ui
+        marda = next(n for n in _everyone() if n.name == "Marda")
+        lines = ui.wrap_prose(marda.blurbs[0], 52)
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(len(ui.wrap_speech(marda.blurbs[0], 52)), 3)    # as it was: a stub line
+        self.assertEqual(" ".join(lines).split(), marda.blurbs[0].split())
+        self.assertTrue(all(len(ln) <= 52 for ln in lines))
+
+    def test_no_keepers_greeting_takes_more_lines_than_it_needs(self):
+        from hearthdelve.engine import ui
+        from hearthdelve.game import village
+        for npc, room in self._keepers():
+            said = (list(npc.blurbs) + [t for _h, t in npc.heart_blurbs]
+                    + list(village._BIRTHDAY_LINES))
+            for text in said:
+                lines = ui.wrap_prose(text, room)
+                with self.subTest(npc=npc.name, text=text[:30]):
+                    self.assertLessEqual(len(lines), len(ui.wrap(text, room)))
+                    self.assertTrue(all(len(ln) <= room for ln in lines))
+                    self.assertEqual(" ".join(lines).split(), text.split())
+                    if len(lines) > 1:               # no word left alone at the end
+                        self.assertGreater(len(lines[-1]), room // 3)
+
+    def test_the_counter_shows_the_greeting_that_way(self):
+        import tcod.console
+        from hearthdelve.engine import rendering, ui
+        st = fresh_state(3)
+        marda = next(n for n in st.surface.npcs if n.name == "Marda")
+        con = tcod.console.Console(80, 50, order="F")
+        rendering.render_shop(con, st, marda, 0, marda.blurbs[0])
+        rows = ["".join(chr(con.ch[x, y]) for x in range(80)) for y in range(50)]
+        inside = [r[r.index("│") + 1:r.rindex("│")].strip() for r in rows if r.count("│") == 2]
+        want = ui.wrap_prose(marda.blurbs[0], 52)
+        at = inside.index(want[0])
+        self.assertEqual(inside[at:at + len(want)], want)
+        self.assertIn("Parsnip Seeds", inside[at + len(want)])       # then the stock
+
+    def test_every_everyday_line_reads_as_written_in_the_dialogue_window(self):
+        from hearthdelve.engine import ui
+        for npc in _everyone():
+            for text in list(npc.blurbs) + [t for _h, t in npc.heart_blurbs]:
+                with self.subTest(npc=npc.name, text=text[:30]):
+                    self.assertEqual(ui.wrap_speech(text, 68), text.split("\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

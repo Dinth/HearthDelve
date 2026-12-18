@@ -80,6 +80,28 @@ def wrap_speech(text: str, width: int) -> list[str]:
     return out
 
 
+def wrap_prose(text: str, width: int) -> list[str]:
+    """Spoken prose for a window it wasn't written for — a shopkeeper's
+    greeting at the counter, which is narrower than the dialogue window.
+
+    Its own line breaks stand when every line fits. When one doesn't, they
+    only mark where a wider window's edge fell, and wrapping each line by
+    itself leaves a stub under every one of them; so the whole is wrapped
+    afresh, at the narrowest width that adds no line, which keeps the lines
+    even and no word alone at the end. Not for verse, whose breaks are its
+    own (see wrap_speech)."""
+    parts = text.split("\n")
+    if all(len(p) <= width for p in parts):
+        return parts
+    lines = wrap(text, width)
+    for narrower in range(width - 1, 0, -1):
+        tried = wrap(text, narrower)
+        if len(tried) > len(lines):
+            break
+        lines = tried
+    return lines
+
+
 def wrap_parts(parts, width: int, sep: str = "  ") -> list[str]:
     """Join `parts` with `sep` into rows no wider than `width`, never breaking
     a part across rows (a tally like "Angler's 0/28" stays whole)."""

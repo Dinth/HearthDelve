@@ -3236,8 +3236,9 @@ def camp_npcs() -> list[NPC]:
                     "and don't wake the deep wood. It doesn't wake gentle.",
                     "No walls, no roofs but canvas, no lock on a thing.\n"
                     "Out here your axe is your name and your word is your coin."),
-            heart_blurbs=((3, "Had a house in a town once. Four walls and a mortgage and a\n"
-                              "wife who left. Traded the lot for a tent and the smell of sap. Fair swap."),
+            heart_blurbs=((3, "Had a house in a town once. Four walls and a mortgage and a wife\n"
+                              "who left. Traded the lot for a tent and the smell of sap.\n"
+                              "Fair swap."),
                           (6, "You've camped at our fire enough now, friend. That makes you\n"
                               "one of Burl's own. Anyone gives you grief in this wood, you tell me.")),
             heart_events=(

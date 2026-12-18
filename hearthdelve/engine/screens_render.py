@@ -1156,8 +1156,10 @@ def render_shop(con: tcod.console.Console, state: GameState, npc, sel: int, line
              "trader": "Wagon"}.get(shop, "Shop")
     w = 68 if shop == "carpenter" else 56
     # The keeper's greeting, wrapped to the counter's width — cut, most of the
-    # shopkeepers' longer lines lost their ends here.
-    header = ui.wrap_speech(line, w - 4) if line else []
+    # shopkeepers' longer lines lost their ends here. As prose, afresh: it is
+    # written for the dialogue window, and wrapped a line at a time three
+    # greetings in five broke into a long line and a stub, over and over.
+    header = ui.wrap_prose(line, w - 4) if line else []
     h = min(C.SCREEN_H - 4, len(entries) + 6 + len(header))
     m = ui.Modal(con, w, h, f"{npc.name}'s {title}")
     p = state.player
