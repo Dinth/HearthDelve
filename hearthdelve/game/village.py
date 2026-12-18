@@ -367,13 +367,13 @@ def _heart_event(state: GameState, npc: NPC):
     """A one-time scripted scene at a friendship tier — a real moment that pays
     off the villager's story, shown once when you've grown close enough. Each
     seals a little closer (a bond of friendship and a nudge of karma)."""
-    for hearts, text in getattr(npc, "heart_events", ()):
+    for hearts, scene in getattr(npc, "heart_events", ()):
         key = f"{npc.name}:{hearts}"
         if npc.hearts >= hearts and key not in state.seen_events:
             state.seen_events.add(key)
             befriend(state, npc, 50)
             karma.adjust(state, 1)
-            return text
+            return scene(state) if callable(scene) else scene
     return None
 
 

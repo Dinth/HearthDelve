@@ -26,10 +26,28 @@ def _everyone():
             + content.dwarf_npcs() + content.camp_npcs() + content.solo_npcs())
 
 
+def _raised(*works):
+    """A stand-in state with these great works raised, in this order."""
+    import types
+    return types.SimpleNamespace(projects=[
+        {"id": pid, "state": "done", "ready_at": day} for day, pid in enumerate(works, 1)])
+
+
+def _tellings(scene):
+    """Every way a scene can be told: its text — or, for one that turns on
+    what the player has raised, its telling with nothing raised and with each
+    great work the latest."""
+    from hearthdelve.data import content
+    if not callable(scene):
+        return [scene]
+    return [scene(_raised())] + [scene(_raised(pid)) for pid in content.PROJECTS]
+
+
 def _scenes():
     for npc in _everyone():
-        for hearts, text in npc.heart_events:
-            yield npc, hearts, text
+        for hearts, scene in npc.heart_events:
+            for text in _tellings(scene):
+                yield npc, hearts, text
 
 
 def _beside_player(st, name):
@@ -119,8 +137,8 @@ class TestEveryoneHasScenes(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
 
     def test_no_scene_is_told_twice(self):
+        self.assertEqual(sum(len(n.heart_events) for n in _everyone()), 84)
         texts = [t for _n, _h, t in _scenes()]
-        self.assertEqual(len(texts), 84)
         self.assertEqual(len(texts), len(set(texts)))
 
     def test_a_scene_reads_as_it_was_written(self):
@@ -170,6 +188,7 @@ class TestScenesFire(unittest.TestCase):
         st = fresh_state(3)
         for npc in _everyone():
             (h1, first), (h2, second) = npc.heart_events
+            first, second = (s(st) if callable(s) else s for s in (first, second))
             with self.subTest(npc=npc.name):
                 self.assertFalse(self._hear(st, npc, h1 - 1)[1])       # not yet
                 self.assertEqual(self._hear(st, npc, h1), (first, True))
@@ -210,6 +229,59 @@ class TestScenesFire(unittest.TestCase):
         finn2 = next(n for n in st2.surface.npcs if n.name == "Finn")
         self.assertIn("Finn:4", st2.seen_events)
         self.assertFalse(self._hear(st2, finn2, 4)[1])
+
+
+class TestKesksKeystoneIsOffWhatYouRaised(unittest.TestCase):
+    """Kesk's second scene gives you the spare keystone of a great work. It
+    said "off the Deep Forge" to a player who had raised nothing at all."""
+
+    def _told(self, st):
+        from hearthdelve.game import village
+        kesk = next(n for n in st.surface.npcs if n.name == "Kesk")
+        st.seen_events.add("Kesk:4")
+        kesk.friendship = 700
+        text, scene = village.converse(st, kesk)
+        self.assertTrue(scene)
+        return " ".join(text.split())
+
+    def _raise(self, st, pid, day):
+        from hearthdelve.game import projects
+        proj = projects.get(st, pid)
+        proj["state"], proj["ready_at"] = "done", day
+
+    def test_with_nothing_raised_he_names_no_work(self):
+        from hearthdelve.data import content
+        told = self._told(fresh_state(3))
+        self.assertIn("cut ahead", told)
+        self.assertIn("Whatever you raise first", told)
+        for d in content.PROJECTS.values():
+            self.assertNotIn(d.name.removeprefix(d.village + " "), told)
+
+    def test_a_work_only_funded_or_building_is_not_yet_a_wall(self):
+        from hearthdelve.game import projects
+        st = fresh_state(3)
+        projects.get(st, "deep_forge")["state"] = "building"
+        self.assertIn("cut ahead", self._told(st))
+
+    def test_he_names_the_work_you_raised(self):
+        st = fresh_state(3)
+        self._raise(st, "lighthouse", 40)
+        told = self._told(st)
+        self.assertIn("This one's off the Lighthouse.", told)
+        self.assertIn("Whatever you raise next", told)
+        self.assertNotIn("Deep Forge", told)
+
+    def test_of_several_he_names_the_latest(self):
+        st = fresh_state(3)
+        self._raise(st, "deep_forge", 30)
+        self._raise(st, "shrine", 75)
+        self._raise(st, "causeway", 52)
+        self.assertIn("This one's off the Shrine of the Seasons.", self._told(st))
+
+    def test_the_deep_forge_still_gets_its_keystone(self):
+        st = fresh_state(3)
+        self._raise(st, "deep_forge", 30)
+        self.assertIn("This one's off the Deep Forge.", self._told(st))
 
 
 if __name__ == "__main__":

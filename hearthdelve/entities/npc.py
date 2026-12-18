@@ -24,8 +24,10 @@ class NPC:
     # friendship-gated lines: (min_hearts, text) — revealed as you grow closer,
     # so backstory unfolds the more you befriend them.
     heart_blurbs: tuple = ()
-    # one-time scripted scenes at friendship tiers: (min_hearts, scene_text).
-    # Shown once when you talk having reached that tier (see village._heart_event).
+    # one-time scripted scenes at friendship tiers: (min_hearts, scene). A
+    # scene is its text, or a function of the game state that tells it, for
+    # one that turns on what the player has done. Shown once when you talk
+    # having reached that tier (see village._heart_event).
     heart_events: tuple = ()
     loves: tuple[Item, ...] = ()
     likes: tuple[Item, ...] = ()

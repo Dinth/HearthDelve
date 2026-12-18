@@ -2272,6 +2272,27 @@ def wildlife_drops(name: str, rng) -> list:
 
 
 # --- Villages, NPCs, shops (M3b) ---------------------------------------------
+def _kesk_keystone(state) -> str:
+    """Kesk's second scene. He cuts a spare of the first stone of anything he
+    builds, and gives you one — so it is off the work you most lately raised,
+    and when none stands yet he has cut it ahead for the first. The scene
+    used to say "off the Deep Forge" whether or not the Deep Forge was built."""
+    import textwrap
+    raised = [p for p in getattr(state, "projects", None) or () if p.get("state") == "done"]
+    if raised:
+        d = PROJECTS[max(raised, key=lambda p: p.get("ready_at", 0))["id"]]
+        work = "the " + d.name.removeprefix(d.village + " ")
+        stone = (f"This one's off {work}. Reckoned you'd want a piece of what you "
+                 "paid for. Whatever you raise next")
+    else:
+        stone = ("This one I've cut ahead; the wall it belongs to isn't built yet. "
+                 "Whatever you raise first")
+    return "\n".join(textwrap.wrap(
+        "Kesk sets a small, perfect keystone in your palm, cool from the yard. "
+        "\"First stone of anything I build, I cut a spare, for luck. "
+        f"{stone} — I'll square its stone. Gladly.\"", 60, break_on_hyphens=False))
+
+
 def village_npcs() -> dict[str, list[NPC]]:
     """Fresh NPC instances per game, grouped by village (positions set later).
 
@@ -2738,11 +2759,7 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "\"Hear that? Dead solid. No song in it — and that's the whole point.\"\n"
                         "He almost smiles. \"Most folk walk straight past my walls. You're\n"
                         "the first in years to stop and ask who set them. Means something.\""),
-                    (7, "Kesk sets a small, perfect keystone in your palm, cool\n"
-                        "from the yard. \"First stone of anything I build, I cut a\n"
-                        "spare, for luck. This one's off the Deep Forge. Reckoned\n"
-                        "you'd want a piece of what you paid for. Whatever you\n"
-                        "raise next — I'll square its stone. Gladly.\"")),
+                    (7, _kesk_keystone)),           # told by what you've raised
                 loves=(items.STONE, items.BEEF, items.SAUSAGE_ROLL),
                 likes=(ANY_CHEESE,items.BREAD), dislikes=(items.WINE,),
                 gifts=(items.STONE,),
