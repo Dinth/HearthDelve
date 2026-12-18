@@ -1037,12 +1037,7 @@ def render_relationships(con: tcod.console.Console, state: GameState, scroll: in
     from ..game import village
     met = [n for n in state.surface.npcs if n.met] if state.surface else []
     w = 62
-    h = min(C.SCREEN_H - 4, max(8, len(met) * 5 + 5))
-    m = ui.Modal(con, w, h, "Relationships")
-    if not met:
-        m.text(2, 2, "You haven't met anyone yet.", C.WHITE)
-        m.text(2, 3, "Visit a village and talk (Shift+C).", C.DIM)
-    body = h - 4
+    room = w - 8                         # what a line under a name has to itself
     lines: list[tuple[int, str, tuple]] = []
     for n in met:
         hearts = "♥" * n.hearts + "·" * (10 - n.hearts)
@@ -1053,14 +1048,17 @@ def render_relationships(con: tcod.console.Console, state: GameState, scroll: in
         tag = "  ✓ gift" if getattr(n, "gifted_today", False) else ""
         lines.append((0, f" {n.glyph} {n.name:<13.13s}{hearts}{prog}{tag}   {where}"[:w - 2],
                       n.color))
-        lines.append((2, f"{n.village} · {n.bio}"[:w - 8], C.DIM))
+        # Wrapped, not cut: all but one bio ran past the window's edge and
+        # lost its end, and a long list of loves lost its last few.
+        lines += [(2, part, C.DIM) for part in ui.wrap(f"{n.village} · {n.bio}", room)]
         bday = village.birthdays(state).get(n.name)
         if bday is not None:
             today = village.is_birthday(state, n)
             lines.append((2, f"birthday: {bday[0]} {bday[1]}" + ("  — it's today!" if today else ""),
                           (240, 190, 210) if today else (190, 160, 176)))
         loves = ", ".join(it.name for it in n.loves) or "—"
-        lines.append((2, f"loves: {loves}"[:w - 8], (220, 170, 170)))
+        lines += [(2, part, (220, 170, 170))
+                  for part in ui.wrap(f"loves: {loves}", room, indent=7)]
         # If a loved dish is a cookable recipe you don't know, they'll share it.
         teach = next((it.name for it in n.loves if it.kind == "food"
                       and (r := content.recipe_for_dish(it)) is not None
@@ -1068,9 +1066,15 @@ def render_relationships(con: tcod.console.Console, state: GameState, scroll: in
         if teach:
             note = (f"will share their {teach.lower()} recipe (at 3♥)" if n.hearts < 3
                     else f"talk to them — they'll share their {teach.lower()} recipe!")
-            lines.append((2, note[:w - 8], (232, 200, 120)))
+            lines += [(2, part, (232, 200, 120)) for part in ui.wrap(note, room)]
         else:
             lines.append((2, "", C.DIM))
+    h = min(C.SCREEN_H - 4, max(8, len(lines) + 4))
+    m = ui.Modal(con, w, h, "Relationships")
+    if not met:
+        m.text(2, 2, "You haven't met anyone yet.", C.WHITE)
+        m.text(2, 3, "Visit a village and talk (Shift+C).", C.DIM)
+    body = h - 4
     scroll = max(0, min(scroll, max(0, len(lines) - body)))
     for row, (indent, text, color) in enumerate(lines[scroll:scroll + body]):
         if text:

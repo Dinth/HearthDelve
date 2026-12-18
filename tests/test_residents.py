@@ -42,5 +42,60 @@ class TestEveryResidentIsWhole(unittest.TestCase):
             self.assertIsNone(village._heart_reward(st, rushel))      # one to a milestone
 
 
+class TestTheRelationshipsListShowsAllOfSomeone(unittest.TestCase):
+    """The list cut each line under a name at the window's edge. Thirty-six of
+    the thirty-seven bios were longer than that and lost their ends."""
+
+    def _pages(self, st):
+        """Every line of the list, scrolled top to bottom."""
+        import tcod.console
+        from hearthdelve.engine import rendering
+        rows, scroll = [], 0
+        while True:
+            con = tcod.console.Console(80, 50, order="F")
+            got = rendering.render_relationships(con, st, scroll)
+            if got != scroll:                       # clamped: past the end
+                break
+            rows += ["".join(chr(con.ch[x, y]) for x in range(80)) for y in range(50)]
+            scroll += 1
+        return " ".join(" ".join(rows).replace("│", " ").split())
+
+    def test_every_bio_and_every_loved_thing_is_shown_whole(self):
+        st = fresh_state(3)
+        folk = st.surface.npcs[:6] + [n for n in st.surface.npcs
+                                      if n.name in ("Sedge", "Rushel", "Hollis")]
+        for npc in folk:
+            npc.met = True
+        shown = self._pages(st)
+        for npc in folk:
+            with self.subTest(npc=npc.name):
+                self.assertIn(" ".join(f"{npc.village} · {npc.bio}".split()), shown)
+                loves = ", ".join(it.name for it in npc.loves)
+                self.assertIn(" ".join(f"loves: {loves}".split()), shown)
+
+    def test_no_line_reaches_the_window_frame(self):
+        import tcod.console
+        from hearthdelve.engine import rendering
+        st = fresh_state(3)
+        for npc in st.surface.npcs:
+            npc.met = True
+        con = tcod.console.Console(80, 50, order="F")
+        rendering.render_relationships(con, st, 0)
+        framed = [y for y in range(50) if any(chr(con.ch[x, y]) == "│" for x in range(80))]
+        for y in framed:
+            xs = [x for x in range(80) if chr(con.ch[x, y]) == "│"]
+            inside = "".join(chr(con.ch[x, y]) for x in range(xs[0] + 1, xs[-1]))
+            self.assertEqual(inside[-2:], "  ", inside)     # a margin kept at the right
+
+    def test_an_empty_list_still_opens(self):
+        import tcod.console
+        from hearthdelve.engine import rendering
+        st = fresh_state(3)
+        for npc in st.surface.npcs:
+            npc.met = False
+        con = tcod.console.Console(80, 50, order="F")
+        self.assertEqual(rendering.render_relationships(con, st, 0), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
