@@ -2360,6 +2360,16 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "his plough. I'll not let them go to weeds."),
                               (6, "Some days I talk to him out there, between the furrows.\n"
                                   "Daft, maybe. But the crops don't seem to mind.")),
+                heart_events=(
+                    (4, "Gilda crouches at the headland and crumbles a clod in her fingers.\n"
+                        "\"Father's test. Breaks like cake, you plough. Smears, you wait.\"\n"
+                        "She tips the crumbs into your palm. \"Like cake. Go on, feel it.\n"
+                        "Nobody ever asked to learn that off me before. Suits you, dirt.\""),
+                    (8, "At the field's far corner stands a plough, its handles worn pale.\n"
+                        "\"His. I couldn't use it and couldn't shift it, so there it's\n"
+                        "stood.\" She rests a hand on it. \"I told him about you, out between\n"
+                        "the rows. Said the Vale's got another who won't let good ground go\n"
+                        "to weeds. ...The crops didn't mind. I don't reckon he did, either.\"")),
                 loves=(items.PARSNIP, items.CAULIFLOWER, items.PUMPKIN, items.PUMPKIN_PIE),
                 likes=(items.POTATO, items.TOMATO), dislikes=(items.STONE,),
                 gifts=(items.POTATO_SEEDS, items.CAULIFLOWER_SEEDS, items.PUMPKIN_SEEDS),
@@ -2373,6 +2383,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "mead-hall. One day — when the right beams find me."),
                               (6, "Don't laugh — I write a little verse for each tree\n"
                                   "I fell. Seems only fair to say them a few words.")),
+                heart_events=(
+                    (4, "Tomas unfolds a drawing from his apron, soft as cloth at the\n"
+                        "creases. \"The mead-hall. Tie-beams forty foot, not a nail in\n"
+                        "her — all pegged oak.\" A thick finger jabs the gable. \"Don't\n"
+                        "say it's fine. Tell me what's wrong with it.\" You point. He\n"
+                        "grunts. \"...Aye. That's wrong. Good. Now I've someone to ask.\""),
+                    (8, "He clears his throat twice, scowling at a scrap of paper in his\n"
+                        "fist. \"There's a verse for every tree I fell. Never read one\n"
+                        "aloud. Don't look at me while I do it.\" It is four lines, about\n"
+                        "an old ash and the roof it holds up now. He folds it small.\n"
+                        "\"There. Say nothing. ...You may come and hear the next.\"")),
                 loves=(items.WOOD, items.TIMBER_PLANK, items.BACON_AND_EGGS),
                 likes=(items.STONE,), dislikes=(items.JAM,),
                 gifts=(items.TIMBER_PLANK, items.WOOD),
@@ -2410,6 +2431,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "She said she'd write. ...She hasn't yet."),
                               (6, "You're my best grown-up friend, you know.\n"
                                   "Don't tell Tam. Actually, do — he'll be SO jealous.")),
+                heart_events=(
+                    (4, "Pip opens two muddy hands a crack. Something in there\n"
+                        "blinks at you. \"This is Bartholomew. He's the REALLY good\n"
+                        "frog. You can hold him, but you have to be gentle and you\n"
+                        "can't keep him.\" A solemn pause, while you are gentle.\n"
+                        "\"...He likes you. He doesn't do that for just anyone.\""),
+                    (8, "Pip comes pelting across the square, waving a creased letter.\n"
+                        "\"She WROTE! My sister! She says the city's loud and smells of\n"
+                        "horses and she misses the frogs!\" A breath, at last. \"I wrote\n"
+                        "back. I told her about you and your farm. I said she'd like\n"
+                        "you. So you have to be here when she visits. Promise.\"")),
                 loves=(items.STRAWBERRY, items.JAM, items.COOKIES),
                 likes=(items.RASPBERRY, items.BLUEBERRY, items.TULIP), dislikes=(items.WOOD,),
                 gifts=(items.TULIP, items.STRAWBERRY, items.RASPBERRY),
@@ -2423,6 +2455,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "are you s'posed to find things out?"),
                               (6, "When you're away I tell everyone I'm YOUR helper.\n"
                                   "...That's alright, isn't it?")),
+                heart_events=(
+                    (4, "Tam tips a sock out on the well-step: a dozen smooth flat\n"
+                        "stones. \"These are the good ones. This one's from the\n"
+                        "ford. This one skipped SEVEN times, so it's retired.\" He\n"
+                        "weighs two, frowning, and hands you the greyer. \"That's a\n"
+                        "five-skipper, easy. Don't waste it on a puddle.\""),
+                    (8, "Tam plants himself in your path, hands behind his back, very formal.\n"
+                        "\"I've got questions. What's at the bottom of the mine? Do crops get\n"
+                        "bored? Why d'you come back here every time?\" He nods at each answer\n"
+                        "as if marking it down. \"...Alright. You can keep me as your helper.\n"
+                        "Mum says you answer better than anyone. I said I KNEW that.\"")),
                 loves=(items.BLUEBERRY, items.JAM, items.PANCAKES),
                 likes=(items.TULIP, items.STRAWBERRY), dislikes=(items.COAL,),
                 gifts=(items.TULIP, items.BLUEBERRY, items.ASTER_SEEDS),
@@ -2441,10 +2484,11 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "of fresh-cut wood. \"First thing I ever carved that didn't come out\n"
                         "wrong. Kept it for years. ...You have it. I can make another now —\n"
                         "I couldn't, back then. Funny what having a friend will do.\""),
-                    (7, "Perrin turns over a carving he's kept hidden — the whole valley in\n"
-                        "miniature: the villages, the river, a thumb-sized farmhouse with your\n"
-                        "mark on the door. \"Been carving it a piece at a time since you came.\n"
-                        "Felt like the place finally had all its pieces. This one's yours.\"")),
+                    (7, "Perrin turns over a carving he's kept hidden — the whole\n"
+                        "valley in miniature: the villages, the river, a\n"
+                        "thumb-sized farmhouse with your mark on the door. \"Been\n"
+                        "carving it a piece at a time since you came. Felt like\n"
+                        "the place finally had all its pieces. This one's yours.\"")),
                 loves=(items.WOOD, items.CAKE, items.WINE),
                 likes=(items.HONEY, items.JAM), dislikes=(items.COAL,),
                 gifts=(items.WOOD, items.HONEY),
@@ -2508,6 +2552,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Nursery, schoolroom, confessional — all my taproom."),
                               (6, "My own two went off to the cities years back.\n"
                                   "So I keep the lamp lit for everyone else's. Suits me.")),
+                heart_events=(
+                    (4, "Mabel puts a bowl in front of you that you never ordered, and a\n"
+                        "spoon. \"Don't argue. I've fed every child in this outpost off\n"
+                        "that bowl — see the chip? That was Bron, aged four, in a temper.\"\n"
+                        "She sits down, a rare thing. \"You eat like one of mine. Fast, and\n"
+                        "watching the door. Slow down. Nobody's taking it off you.\""),
+                    (8, "There's a row of pegs behind the taproom door, a name cut under\n"
+                        "each. Mabel taps the last: yours, fresh-carved and a little\n"
+                        "crooked. \"My two have theirs yet, for when they come. The rest\n"
+                        "are whoever this place has kept.\" She hangs your cloak on it\n"
+                        "herself. \"There. Now you've somewhere to be expected.\"")),
                 loves=(items.GRAPE_WINE, items.WINE, items.JELLIED_EEL, items.PIZZA),
                 likes=(items.JAM, items.PICKLES, items.QUILT, items.WALL_TAPESTRY), dislikes=(items.STONE,),
                 gifts=(items.MEAD, items.GRAPE_WINE, items.PICKLES),
@@ -2524,6 +2579,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Forty years I've spent learning who they were."),
                               (6, "Between us — there's a vault beneath the chapel floor.\n"
                                   "Some doors are best left shut. I trust you agree.")),
+                heart_events=(
+                    (4, "Father Ansel has a grave-rubbing pinned flat under four\n"
+                        "candle-ends. \"Forty years, and this stone finally gave up its\n"
+                        "name. 'Edda, who kept the lamp.' That's all. That's a whole\n"
+                        "life.\" He looks up, dry as dust. \"I've no one to tell these to\n"
+                        "but the dead, and they knew already. Sit. I've eleven more.\""),
+                    (8, "He lifts a corner of the chapel matting: an iron ring in\n"
+                        "a flagstone. \"I've kept this shut forty years, and I mean\n"
+                        "to die having kept it shut.\" The matting falls back. \"But\n"
+                        "a secret held alone grows heavy, and now it's held by\n"
+                        "two. No — don't ask what's down there. Only know where it\n"
+                        "is. And if I'm ever gone, friend: keep the dust on it.\"")),
                 loves=(items.WINE, items.SAPPHIRE, items.JAM, items.CUSTARD, items.WRAITH_ESSENCE),
                 likes=(items.APPLE, items.CHERRY, items.WALL_TAPESTRY), dislikes=(items.COAL,),
                 gifts=(items.SAPPHIRE, items.EMERALD, items.WINE),
@@ -2537,6 +2604,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "snag like the back of my own wrinkled hand."),
                               (6, "Lost a friend to the spring flood, long ago.\n"
                                   "I fish the quiet pools he loved. Feels like company.")),
+                heart_events=(
+                    (4, "Old Pell shifts along the bank and pats the flat stone\n"
+                        "beside him. \"That's the dry one. Took me thirty years to\n"
+                        "find it, so mind you value it.\" He says nothing more for\n"
+                        "a long, easy while. A fish rises. Neither of you moves.\n"
+                        "\"...There,\" he says at last. \"Now you're fishing.\""),
+                    (8, "He leads you upstream to a pool so still it holds the whole\n"
+                        "sky. \"This was Aldous's. He'd not thank me for bringing anyone\n"
+                        "— and then he'd have liked you, and pretended it was his idea.\"\n"
+                        "Pell baits your hook himself, hands slow and sure. \"Fifty years\n"
+                        "I've kept his pool company. I'd be glad to share the watch.\"")),
                 loves=(items.WINE, items.GRAPE_WINE, items.FISH_PIE, items.SMOKED_FISH),
                 likes=(items.RASPBERRY,), dislikes=(items.STONE,),
                 gifts=(items.TROUT, items.SALMON, items.GRAPE_WINE),
@@ -2553,6 +2631,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Never found it. I reckon it's still down there."),
                               (6, "Strike that seam and I'll not hoard it — half to Mabel,\n"
                                   "half to whoever's kind to an old digger. You, maybe.")),
+                heart_events=(
+                    (4, "Garret spreads a mine-plan on the table, soft with handling, and\n"
+                        "weights it with his mug. \"Father's hand, that. Every shaft he sank\n"
+                        "after the silver.\" A scarred finger finds a blank patch. \"Here's\n"
+                        "where he stopped. Here's where I stopped. You go deeper than we\n"
+                        "did. If you ever see a pale glint down there — just tell me.\""),
+                    (8, "He turns a small grey lump over and over, then sets it in your hand.\n"
+                        "\"Silver. Father's. The only bit he ever brought up — he carried it\n"
+                        "forty years, as proof the seam was real.\" He closes your fingers on\n"
+                        "it. \"I've stopped needing proof. Found what I was digging for, and\n"
+                        "it wasn't down a hole. Half to whoever's kind, I said. Keep it.\"")),
                 loves=(items.COPPER_BAR, items.IRON_BAR, items.COAL, items.POTATO_SALAD),
                 likes=(items.STONE, items.COPPER_ORE), dislikes=(items.JAM,),
                 gifts=(items.COPPER_ORE, items.IRON_ORE, items.RUBY),
@@ -2566,6 +2655,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "So I weave the waves into my patterns instead."),
                               (6, "This one's for you, if you'll have it — don't argue.\n"
                                   "A friend should have something made with them in mind.")),
+                heart_events=(
+                    (4, "Nessa holds a half-woven bolt to the window: blue on grey, rising\n"
+                        "and falling. \"There. That's the swell off Saltmere point on a still\n"
+                        "morning. I can't hear it from here, so I put it where I can see\n"
+                        "it.\" She draws your hand along the weft. \"Feel how it lifts? You'd\n"
+                        "be the first in Cinderhope to notice. Miners only see cloth.\""),
+                    (8, "She has you stand quite still, and holds a shell to your\n"
+                        "ear. \"Carried it up the hill in my pocket, the day I left\n"
+                        "the coast.\" Then she turns you to the loom: the same\n"
+                        "sound, somehow, in thread — and a small figure on the\n"
+                        "shore that wasn't in the pattern before. \"I've stopped\n"
+                        "weaving it empty. It's less lonely with someone on it.\"")),
                 loves=(items.FIBER, items.WINE, items.SHORTBREAD),
                 likes=(items.WOOD, items.CURRANT, items.QUILT, items.WALL_TAPESTRY), dislikes=(items.STONE,),
                 gifts=(items.FIBER, items.TULIP, items.ASTER_SEEDS),
@@ -2582,6 +2683,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Quiet. Out of the way. No questions."),
                               (6, "There was a deal, out east, that went poorly.\n"
                                   "Let's leave it there. Good of you to trust me anyway.")),
+                heart_events=(
+                    (4, "Sable is loading the wagon, as ever — then stops, and lifts one\n"
+                        "crate back down. \"I keep the cart packed and the mule fed. Twenty\n"
+                        "minutes and I'm gone; that's the rule.\" A small, rueful shrug.\n"
+                        "\"It's been taking me longer, lately. I blame the company. Don't\n"
+                        "let it go to your head — you've only cost me the one crate.\""),
+                    (7, "Sable slides a sealed letter across the table, face down, and waits.\n"
+                        "\"Out east I sold a man a mine that wasn't mine to sell. That's the\n"
+                        "deal. That's all of it.\" A long breath. \"This is to him: what I owe,\n"
+                        "and the first of the coin. I'd have run again sooner than post it.\n"
+                        "Then you went on trusting me, and running got very hard.\"")),
                 loves=(items.GRAPE_WINE, items.WINE, items.CAKE, items.LURKER_SCALE),
                 likes=(items.JAM, items.PICKLES), dislikes=(items.FIBER,),
                 gifts=(items.DIAMOND, items.GOLD_BAR, items.GRAPE_WINE),
@@ -2595,6 +2707,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "But Mabel makes the good soup, so it's alright."),
                               (6, "Here — you can have my second-best sparkly rock.\n"
                                   "Not the best one. But nearly!")),
+                heart_events=(
+                    (4, "Bea checks over both shoulders, then drags you behind the\n"
+                        "spoil-heap. \"Swear you won't tell. SWEAR.\" A loose board, a hole, a\n"
+                        "nest of rag, and a dozen pebbles that catch the light. \"That's the\n"
+                        "hoard. You're the only one who knows. If it's gone I'll know it was\n"
+                        "you.\" A pause. \"...You can look at the best one. Just look.\""),
+                    (7, "Bea is waiting at the head of the mine road with a lantern\n"
+                        "and no oil. \"You've been all the way DOWN. Past where Da\n"
+                        "goes. Is it sparkly at the bottom?\" You tell her some of\n"
+                        "it. She nods, very grave. \"I'm still going. But you can\n"
+                        "come, and carry the lamp.\" Then, quickly, before she can\n"
+                        "change her mind, she gives you the best rock. For luck.")),
                 loves=(items.CURRANT, items.JAM, items.FROZEN_YOGURT),
                 likes=(items.TULIP, items.AMETHYST), dislikes=(items.STONE,),
                 gifts=(items.TULIP, items.CURRANT, items.AMETHYST),
@@ -2614,10 +2738,11 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "\"Hear that? Dead solid. No song in it — and that's the whole point.\"\n"
                         "He almost smiles. \"Most folk walk straight past my walls. You're\n"
                         "the first in years to stop and ask who set them. Means something.\""),
-                    (7, "Kesk sets a small, perfect keystone in your palm, cool from the yard.\n"
-                        "\"First stone of anything I build, I cut a spare, for luck. This one's\n"
-                        "off the Deep Forge. Reckoned you'd want a piece of what you paid for.\n"
-                        "Whatever you raise next — I'll square its stone. Gladly.\"")),
+                    (7, "Kesk sets a small, perfect keystone in your palm, cool\n"
+                        "from the yard. \"First stone of anything I build, I cut a\n"
+                        "spare, for luck. This one's off the Deep Forge. Reckoned\n"
+                        "you'd want a piece of what you paid for. Whatever you\n"
+                        "raise next — I'll square its stone. Gladly.\"")),
                 loves=(items.STONE, items.BEEF, items.SAUSAGE_ROLL),
                 likes=(ANY_CHEESE,items.BREAD), dislikes=(items.WINE,),
                 gifts=(items.STONE,),
@@ -2633,6 +2758,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "I grew up counting ships home. Still do, some nights."),
                               (6, "Every soul who walks through that door, I want them\n"
                                   "leaving a little warmer than they came. You do.")),
+                heart_events=(
+                    (4, "Coralie stands at the inn's seaward window with a tally-slate, lips\n"
+                        "moving. \"Nine out this morning. Eight in.\" She doesn't sit until a\n"
+                        "last lamp rounds the point. \"Nine.\" The chalk goes down. \"Father\n"
+                        "counted them from the light. I've only a window. ...I count you too,\n"
+                        "you know, whenever you go below. In by dark, every time so far.\""),
+                    (8, "She takes a brass lamp from its hook over the bar, small and much\n"
+                        "polished. \"The hand-lamp from Father's light. When the great lamp\n"
+                        "failed he'd stand out on the gallery with this, all night, so the\n"
+                        "boats had something.\" She sets it in the window and lights it.\n"
+                        "\"That's all I ever wanted this inn to be. It stays lit, for you.\"")),
                 loves=(items.JELLIED_EEL, items.WINE, items.GRAPE_WINE, items.BAKED_PIKE),
                 likes=(items.JAM, items.PICKLES, items.QUILT), dislikes=(items.STONE,),
                 gifts=(items.MEAD, items.JELLIED_EEL, items.WINE),
@@ -2646,6 +2782,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Folk laugh — till the day the signs save their nets."),
                               (6, "I'll teach you to read the water, if you like.\n"
                                   "Not many I'd bother with. You listen — that's why.")),
+                heart_events=(
+                    (4, "Bryn wets a finger, holds it to the wind, and nods you to the\n"
+                        "rail. \"Grandmother's first sign. Gulls afloat: fair. Gulls on the\n"
+                        "sand, all facing one way: get your nets in.\" Bryn waits while you\n"
+                        "find the gulls for yourself. \"Good. You looked before you asked.\n"
+                        "Folk laugh at the signs. You're welcome to the rest of them.\""),
+                    (7, "Bryn hands you a cord knotted along its length, dark with\n"
+                        "old salt. \"Grandmother's tide-string. Every knot's a sign\n"
+                        "she taught me; I've told it over like a prayer since I\n"
+                        "was small.\" A rare, plain look. \"I've no child to hand it\n"
+                        "on to. I'd thought it would go into the sea with me. I'd\n"
+                        "sooner it went to someone who listens. Keep it dry.\"")),
                 loves=(items.GRAPE_WINE, items.WINE, items.GRILLED_SARDINES),
                 likes=(items.PICKLES, items.JELLIED_EEL), dislikes=(items.STONE,),
                 gifts=(items.SALMON, items.TROUT, items.GRAPE_WINE),
@@ -2659,6 +2807,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "A quarrel here, a sulk there — somebody's got to."),
                               (6, "You've a knack for turning up when a body needs a hand.\n"
                                   "Takes one to know one, I'd say.")),
+                heart_events=(
+                    (4, "Marli pushes a netting needle into your hand and half a torn net\n"
+                        "into your lap. \"Under, round, through, and pull — snug, not\n"
+                        "strangled. There.\" The talk runs on while your hands work: whose\n"
+                        "boat, whose quarrel, whose turn to say sorry. \"See? Nobody minds\n"
+                        "telling a thing to a body who's mending. That's my whole trick.\""),
+                    (8, "For once Marli's hands are idle, and the bright chatter with them.\n"
+                        "\"I patch everyone's rows and sulks, and it's glad work, truly. But a\n"
+                        "net-mender's own net —\" A small laugh. \"Well. Who'd think to ask?\"\n"
+                        "You sit down alongside, and ask. It takes till the boats are in.\n"
+                        "\"...There,\" says Marli, lighter. \"Takes one to know one. I did say.\"")),
                 loves=(items.JAM, items.STRAWBERRY, items.TUNA_SANDWICH),
                 likes=(items.BLUEBERRY, items.CURRANT), dislikes=(items.COAL,),
                 gifts=(items.TROUT, items.JAM, items.STRAWBERRY),
@@ -2672,6 +2831,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Clung to a spar all night. The sea gave me back."),
                               (6, "Respect the sea — never love her, never trust her.\n"
                                   "Do the same and you'll grow as old and ugly as me.")),
+                heart_events=(
+                    (4, "Doran hands you a rope's end and folds his arms. \"Bowline. Go on.\"\n"
+                        "You tie it. He picks it apart with one thumbnail, sighing like a\n"
+                        "bellows. \"That'd hold a kite. Again.\" The fourth one he tugs\n"
+                        "twice, grunts at, and leaves tied. \"There's folk thirty years on\n"
+                        "this quay can't tie it so clean. Don't tell them. I'll tell them.\""),
+                    (8, "Doran keeps a length of grey spar over his door. Today it comes\n"
+                        "down. \"That's what the sea gave me back on. Held it one whole night\n"
+                        "off the point, and cursed her, and she let me live regardless.\" He\n"
+                        "weighs it in both hands. \"Never love her, I said. Never trust her.\n"
+                        "But I said nothing against the folk ashore. You're why a man swims.\"")),
                 loves=(items.WINE, items.GRAPE_WINE, items.FRIED_FISH),
                 likes=(items.CHERRY, items.APPLE), dislikes=(items.WOOD,),
                 gifts=(items.SALMON, items.WINE),
@@ -2685,6 +2855,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "the first Saltmere folk tied. That's worth something."),
                               (6, "Come by when your gear frays — no charge, for you.\n"
                                   "Can't have a friend put to sea on bad rope.")),
+                heart_events=(
+                    (4, "Nan takes the rope off your pack without asking and runs it through\n"
+                        "her white knuckles, scowling. \"Who sold you this? It's string with\n"
+                        "ambitions.\" She cuts it away and splices on a length of her own\n"
+                        "lay, quick as blinking. \"No charge. And no thanks, either — I'd not\n"
+                        "have slept, knowing you were down a hole on that.\""),
+                    (7, "She shows you a knot you've never seen: small, square, oddly\n"
+                        "fine. \"The Saltmere hitch. The first folk here tied it; my\n"
+                        "mother tied it; hers. It's in no book, and it's never shown to\n"
+                        "incomers.\" Nan walks your fingers through it, once, slowly. \"So.\n"
+                        "You're not one. Tie it wrong and I'll deny I ever knew you.\"")),
                 loves=(items.FIBER, items.WINE, items.EGG_SANDWICH),
                 likes=(items.WOOD, items.CURRANT), dislikes=(items.STONE,),
                 gifts=(items.FIBER, items.WOOD),
@@ -2698,6 +2879,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Da was, at the end. So I decided not to be."),
                               (6, "I saved you the best shell off the whole beach.\n"
                                   "Listen — you can hear the sea in it!")),
+                heart_events=(
+                    (4, "Finn marches you to the end of the pier and takes an\n"
+                        "enormous breath. You count. You actually count, aloud, the\n"
+                        "way you were told. At forty-one he bursts, scarlet and\n"
+                        "gasping and triumphant. \"FORTY-ONE! Nobody ever counts\n"
+                        "properly! Doran stops at ten and says 'aye, ages.'\" He\n"
+                        "beams. \"You're my official counter now. It's a real job.\""),
+                    (8, "Finn is at the tideline, very straight, watching a big sea come in.\n"
+                        "\"I come and look at them when they're like this. So they know I'm\n"
+                        "not scared.\" A wave booms. He doesn't step back — but his hand\n"
+                        "finds your sleeve. \"...It's easier with you here. Da would've liked\n"
+                        "you. When I've got my boat, you can be first aboard. After me.\"")),
                 loves=(items.STRAWBERRY, items.JAM, items.COOKIES),
                 likes=(items.TULIP, items.BLUEBERRY), dislikes=(items.STONE,),
                 gifts=(items.MINNOW, items.TULIP, items.STRAWBERRY),
@@ -2717,9 +2910,9 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "the bottom and thought of you, is all. Don't go reading into it.\"\n"
                         "A beat. \"...Read into it a little.\""),
                     (7, "Neri surfaces grinning and presses a pearl into your hand, flawless\n"
-                        "and warm from her fist. \"Deepest I've ever gone for that one — nearly\n"
-                        "didn't come up. Then I thought of who I'd give it to, and kicked for\n"
-                        "the light. Don't you dare sell it. That's the only rule.\"")),
+                        "and warm from her fist. \"Deepest I've ever gone for that one —\n"
+                        "nearly didn't come up. Then I thought of who I'd give it to, and\n"
+                        "kicked for the light. Don't you dare sell it. That's the only rule.\"")),
                 loves=(items.WINE, items.FRIED_FISH, items.SAPPHIRE),
                 likes=(items.STRAWBERRY, items.HONEY), dislikes=(items.COAL,),
                 gifts=(items.SAPPHIRE, items.HONEY),
@@ -2735,6 +2928,19 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "seen the mist come off it gold at dawn. I have. Daily."),
                               (6, "My inn's the only warm light for a league of marsh.\n"
                                   "Some nights that feels like a duty. Most, a gift.")),
+                heart_events=(
+                    (4, "Maren beckons you out onto the inn's back boards, finger\n"
+                        "to her lips. The sun comes up under the mist, and for the\n"
+                        "space of ten breaths the whole grey fen is poured gold.\n"
+                        "\"There. Folk call it a sad place. I've stopped arguing; I\n"
+                        "just wait for someone worth showing.\" A warm cup finds\n"
+                        "your hands. \"Now you'll never call it grey again.\""),
+                    (8, "Maren is hanging a second lantern, out at the far end of\n"
+                        "the boards. \"One light for a league of marsh. Some nights\n"
+                        "it's felt like standing watch alone.\" She trims the wick\n"
+                        "and steps back to judge it. \"This one's set on your road\n"
+                        "in, so you'll see it first, coming home wet and late. I\n"
+                        "find I don't mind the duty so much with two burning.\"")),
                 loves=(items.HONEY, items.MEAD, items.JELLIED_EEL, items.GLAZED_VEG),
                 likes=(items.JAM, items.PICKLES, items.WINE, items.QUILT, items.WALL_TAPESTRY), dislikes=(items.STONE,),
                 gifts=(items.MEAD, items.HONEY, items.JAM),
@@ -2773,6 +2979,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "I still set them. What else is there? The eels don't mourn."),
                               (6, "First good eel of the season, I'll smoke it for you.\n"
                                   "Don't argue — it's how we say a thing here that words won't.")),
+                heart_events=(
+                    (4, "Quill poles the punt out at dusk and nods you into the bow,\n"
+                        "wordless. One by one the withy traps go over the side, each with\n"
+                        "a touch of two fingers to the water after. \"Grandfather's habit.\n"
+                        "Asking leave.\" A long silence, comfortable as an old coat.\n"
+                        "\"Nobody's sat in that seat since him. It sits better full.\""),
+                    (8, "At grey dawn Quill lifts the last trap, and stops at a stake set\n"
+                        "apart. \"This is where it took him. I set one here every night.\n"
+                        "Never lift it.\" The water is very still. Quill puts the line in\n"
+                        "your hand. \"Help me. Just the once.\" It comes up empty, streaming.\n"
+                        "\"...Aye. That's all it ever was. Thank you. Come and eat.\"")),
                 loves=(items.JELLIED_EEL, items.EEL, items.MEAD, items.CAVE_CHOWDER),
                 likes=(items.MINNOW, items.FIBER), dislikes=(items.COAL,),
                 gifts=(items.EEL, items.MINNOW, items.FIBER),
@@ -2786,6 +3003,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "the lot, brown as tea and older than the kingdom. Put it back."),
                               (6, "I'll cut and dry you a winter's worth, friend, and gladly.\n"
                                   "A cold hearth's the loneliest thing I know.")),
+                heart_events=(
+                    (4, "Rushel hands you the long peat-spade and stands back,\n"
+                        "arms folded. \"Straight down, lean, and lift. Don't hack\n"
+                        "at it — it's had a thousand years to settle; it can wait\n"
+                        "while you're polite.\" Your first brick comes out whole,\n"
+                        "black and dripping. A slow nod. \"That's a winter fire,\n"
+                        "that. You'll think of today when it burns. I always do.\""),
+                    (7, "Out past the last cutting, Rushel stops at a patch left whole and\n"
+                        "green. \"The deer's under here. Older than the kingdom, every hair of\n"
+                        "it.\" A long look across the marsh. \"I've told that tale at the inn,\n"
+                        "but never shown the place. Folk would dig.\" The spade stays planted.\n"
+                        "\"You wouldn't. Some things you cut round, and are glad of.\"")),
                 loves=(items.MEAD, items.PICKLES, items.COAL, items.SAUTEED_MUSH),
                 likes=(items.WOOD, items.JAM), dislikes=(items.RUBY, items.DIAMOND)),
             NPC("Willa", "w", (196, 184, 168), shop=None, role="trader",
@@ -2797,6 +3026,18 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "Fenwick would wither without a trader mad enough to walk it."),
                               (6, "Whatever you can't shift elsewhere, bring to me.\n"
                                   "A friend's goods always find room on my cart.")),
+                heart_events=(
+                    (4, "Willa lifts the false bottom out of her cart and waves you\n"
+                        "closer. \"Trade goods on top. Down here's the real cargo.\"\n"
+                        "Letters, a child's shoe to be resoled, somebody's\n"
+                        "spectacles, a jar of fen-honey for an aunt in town. \"Not a\n"
+                        "penny in the lot. It's what ties Fenwick to the world.\" She\n"
+                        "tucks in a scrap with your name. \"You're on the round now.\""),
+                    (8, "She's sitting on the cart-tail with her boots off, which you have\n"
+                        "never once seen. \"Twenty years I've walked that road so this place\n"
+                        "needn't. Never asked who'd carry for me.\" Willa wriggles her toes\n"
+                        "at the fen. \"Then you start turning up with full hands and no call\n"
+                        "to. Sit. The road can wait one evening. It's never had to before.\"")),
                 loves=(items.AMETHYST, items.TOPAZ, items.WINE, items.TUNA_SALAD),
                 likes=(items.JAM, items.PICKLES, items.HONEY), dislikes=(),
                 gifts=(items.MEAD, items.PICKLES),
@@ -2810,6 +3051,17 @@ def village_npcs() -> dict[str, list[NPC]]:
                                   "But I've seen it wave. I waved back, to be polite."),
                               (6, "When you go off to the deep marsh — take me? I know\n"
                                   "the safe tufts. I'd keep you from the sucking mud. Promise.")),
+                heart_events=(
+                    (4, "Reed leads you out along the tufts, hopping, never once looking\n"
+                        "down. \"That one. Now that one. NOT that one — that one's a liar.\"\n"
+                        "At the edge of a black pool sits a frog bigger than two fists.\n"
+                        "\"Your Majesty,\" says Reed, and bows, and glares until you bow as\n"
+                        "well. \"He says you may cross his fen. I asked him specially.\""),
+                    (7, "The mist is coming in off the marsh, slow and tall and white. Reed\n"
+                        "stands very close beside you. \"There. It's doing it.\" And it is: a\n"
+                        "long pale arm, lifting, as mist will. Reed waves. After a moment,\n"
+                        "so do you. \"Sedge never waves back,\" says Reed, well content. \"I\n"
+                        "knew you would. That's how I knew you were one of us.\"")),
                 loves=(items.HONEY, items.JAM, items.PANCAKES),
                 likes=(items.MINNOW, items.STRAWBERRY), dislikes=(items.STONE,),
                 gifts=(items.MINNOW, items.HONEY),
@@ -2829,10 +3081,10 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "never have spotted. \"Most folk crash through the fen and wonder why\n"
                         "it's empty. You went quiet when I did. The marsh notices that.\"\n"
                         "A pause, almost shy. \"...So do I.\""),
-                    (7, "Tolly leads you to a hidden bank where the fog thins to gold at dusk.\n"
-                        "\"Never showed a soul this. Best spot in the whole fen, and the\n"
-                        "quietest — I come here to think.\" A long pause. \"Figured it was time\n"
-                        "it had two chairs. You're easy to be quiet with, you know.\"")),
+                    (7, "Tolly leads you to a hidden bank where the fog thins to gold at\n"
+                        "dusk. \"Never showed a soul this. Best spot in the whole fen, and\n"
+                        "the quietest — I come here to think.\" A long pause. \"Figured it was\n"
+                        "time it had two chairs. You're easy to be quiet with, you know.\"")),
                 loves=(items.JERKY, items.MEAT_PIE, items.MEAD),
                 likes=(items.MEAT, items.CHEESE), dislikes=(items.WINE,),
                 gifts=(items.MEAT, items.RAW_HIDE),
@@ -2855,6 +3107,18 @@ def dwarf_npcs() -> list[NPC]:
                               "last coughed. We rebuilt below it. Dwarves don't leave."),
                           (6, "You swing a pick like a dwarf three sizes too tall.\n"
                               "That's the finest thing I say to anyone.")),
+            heart_events=(
+                (4, "Thrunn slaps a pair of tongs into your hand and points at the fire.\n"
+                    "\"Hold that. No — HOLD it, don't cuddle it.\" The mithril comes out\n"
+                    "white and singing; three blows, and it goes hissing into the\n"
+                    "trough. \"Hm. Didn't flinch. There's dwarves flinch, first time they\n"
+                    "see it run.\" A rumble that might be a laugh. \"Tell Bron THAT, too.\""),
+                (8, "Thrunn takes a hammer from the wall, old, its face worn\n"
+                    "to a mirror. \"From the high forge. I carried it down the\n"
+                    "day the mountain coughed, and nothing else.\" Then, on the\n"
+                    "anvil's foot, beside a long row of makers' runes, the old\n"
+                    "smith strikes one small new mark: yours. \"Every hand\n"
+                    "that's worked this anvil is there. Now one too tall.\"")),
             loves=(items.GOLD_BAR, items.MITHRIL_ORE, items.MEAD),
             likes=(items.COAL, items.GUNPOWDER, items.ADAMANTITE_ORE),
             dislikes=(items.ASTER, items.TULIP),
@@ -2870,6 +3134,18 @@ def dwarf_npcs() -> list[NPC]:
                               "Now I brew for miners, and they're politer."),
                           (6, "For you? The old cask. I was saving it for a coronation,\n"
                               "but I've stopped believing in kings.")),
+            heart_events=(
+                (4, "Brokka sets down three thimble-cups in a row: dark, darker,\n"
+                    "black. \"Taste, surfacer. Left to right. Then tell me which is the\n"
+                    "king's recipe.\" You guess the middle one. A bark of delight.\n"
+                    "\"Wrong! All three. Three kings, three ales, and each one sure his\n"
+                    "was the only. That's the whole secret of brewing for crowns.\""),
+                (7, "The stools are up and the Undertankard empty. Brokka\n"
+                    "pours two, sits. \"I said I'd stopped believing in kings.\n"
+                    "True. But a brewer must brew FOR someone, or it's only\n"
+                    "wet grain.\" The cups knock together. \"So: there's a cask\n"
+                    "laid down with your mark chalked on the head. Ten years\n"
+                    "till it's fit to drink. See that you're here to open it.\"")),
             loves=(items.MEAD, items.AGED_MEAD, items.CURED_HAM),
             likes=(ANY_CHEESE,items.MUSHROOM_STEW, items.JERKY),
             dislikes=(items.FIBER,),
@@ -2884,6 +3160,18 @@ def dwarf_npcs() -> list[NPC]:
                               "digging. The world below is wider than the one above."),
                           (6, "There's a door at the bottom of this mine even we don't\n"
                               "open. When you're ready — ask the Elder. Not me.")),
+            heart_events=(
+                (4, "Kazrik unrolls a map across the wagon-bed, and it is nearly all\n"
+                    "blank. \"Every trader's map shows roads. Mine shows only the ones\n"
+                    "I've not yet sold the knowing of.\" He inks in one small mark — your\n"
+                    "farm, far overhead — and a line down to Khazgrim. \"There. A road\n"
+                    "worth more than the selling. First I ever drew in for nothing.\""),
+                (8, "Kazrik leads you by lantern to a crack in the hold's far\n"
+                    "wall. Salt air breathes out of it, cold and impossibly\n"
+                    "distant. \"The sea. Nine days through the dark, by a way I've\n"
+                    "shown no one.\" He breathes it in. \"Above or below, it's all\n"
+                    "one world; only traders and fools ever learn that. Glad to\n"
+                    "have met the other one. I'll not say which is which.\"")),
             loves=(items.CUT_DIAMOND, items.DRAKE_SCALE, items.GRAPE_WINE),
             likes=(items.GEODE, items.SILK_CLOTH), dislikes=(),
             gifts=(items.GEODE, items.SILVER_BAR),
@@ -2898,6 +3186,18 @@ def dwarf_npcs() -> list[NPC]:
                               "You are the first sun-walker in ninety of them."),
                           (6, "Below the old workings there is a sealed gallery.\n"
                               "What sleeps there is why we live SO far down. Ask no more.")),
+            heart_events=(
+                (4, "Elder Durn opens the long count, a slab-bound book taller\n"
+                    "than he is. \"Every birth in Khazgrim. Every death. Every\n"
+                    "cask, every collapse.\" The old dwarf wets a quill and\n"
+                    "writes one line, slow as stone settling. \"'In this year a\n"
+                    "sun-walker came down, and came back, and was no trouble.'\n"
+                    "Hm. The last one was a great deal of trouble.\""),
+                (8, "He brings you to a gallery mouth walled up with fitted stone, and\n"
+                    "stops. \"I said: ask no more. And you did not ask. In four hundred\n"
+                    "years that is rarer than mithril.\" His palm rests on the seal. \"So\n"
+                    "I tell you this much, unasked: it has not stirred in my lifetime. I\n"
+                    "keep the count so that someone will know if it does. Now two know.\"")),
             loves=(items.SAPPHIRE, items.WRAITH_ESSENCE, items.AGED_MEAD),
             likes=(items.JAM,), dislikes=(items.GUNPOWDER,),
             gifts=(items.SAPPHIRE, items.AMETHYST),
@@ -2919,6 +3219,18 @@ def camp_npcs() -> list[NPC]:
                               "wife who left. Traded the lot for a tent and the smell of sap. Fair swap."),
                           (6, "You've camped at our fire enough now, friend. That makes you\n"
                               "one of Burl's own. Anyone gives you grief in this wood, you tell me.")),
+            heart_events=(
+                (4, "Burl walks you to a stump at the camp's edge and hands you an\n"
+                    "axe. \"Burl's rule: nobody sits at Burl's fire who can't split\n"
+                    "for it.\" You split. It takes a while. He watches the whole of\n"
+                    "it, then kicks the pile once, judging. \"Hm. Crooked, but it'll\n"
+                    "burn. Sit. That's your place — there, upwind of Holt's stew.\""),
+                (8, "There's a row of blazes cut in the big oak by the fire,\n"
+                    "one for each of the camp. Burl thumbs his knife and cuts\n"
+                    "a new one below Sorrel's, deep and neat. \"Had a house\n"
+                    "once, with my name on the door. Never felt like mine.\" He\n"
+                    "blows the chips clear. \"This does. And that's yours. No\n"
+                    "lock, no mortgage. It'll be here as long as the oak is.\"")),
             loves=(items.TIMBER_PLANK, items.WOOD, items.MEAD, items.MEAT_PIE),
             likes=(items.COAL, items.PICKLES), dislikes=(items.RUBY, items.DIAMOND),
             gifts=(items.TIMBER_PLANK, items.WOOD, items.COAL),
@@ -2932,6 +3244,18 @@ def camp_npcs() -> list[NPC]:
                               "had a tree come down wrong on my mark. Never will."),
                           (6, "Cut you a stave of good ash, I did — seasoned two years.\n"
                               "A tool's only as honest as the wood inside it. Use it well.")),
+            heart_events=(
+                (4, "Rowan lays your palm flat on an old beech and waits, saying\n"
+                    "nothing. \"There — feel it lean? North, and a touch west. That's\n"
+                    "where she wants to go.\" She chalks a mark you'd never have chosen,\n"
+                    "and leaves you the last three strokes. The beech comes down along\n"
+                    "the line. \"See? You don't fell a tree. You agree with it.\""),
+                (7, "She walks you deep in, to an oak the whole camp could\n"
+                    "shelter under. \"Burl's wanted this one down for ten years.\n"
+                    "Forty good beams in her.\" Rowan leans her forehead on the\n"
+                    "bark, just a moment. \"I keep finding reasons. Wrong season.\n"
+                    "Wrong wind.\" A sidelong look. \"You're the only one I've\n"
+                    "told there's no reason. I just won't. Don't tell Burl.\"")),
             loves=(items.TIMBER_PLANK, items.CHANTERELLE, items.MEAD, items.CHANTERELLE_SAUTE),
             likes=(items.WOOD, items.BOLETE, items.RASPBERRY), dislikes=(items.STONE,),
             gifts=(items.TIMBER_PLANK, items.WOOD),
@@ -2945,6 +3269,18 @@ def camp_npcs() -> list[NPC]:
                               "not one of them looking at you. Out here, folk see you."),
                           (6, "Share our stew tonight, eh? Rowan sings after the second cup.\n"
                               "It's terrible. You have to hear it. That's what a fire's for.")),
+            heart_events=(
+                (4, "Holt passes you the long spoon without a word and goes to see to his\n"
+                    "snares. You stir. The camp drifts in at dusk; nobody remarks on\n"
+                    "who's at the pot. When he comes back he tastes it, considers, adds\n"
+                    "salt. \"Didn't let it catch. Didn't meddle with it, either.\" A grunt,\n"
+                    "high praise. \"There's not three folk living I'd leave my stew with.\""),
+                (8, "Holt sits back from the fire, out where the light gives\n"
+                    "up, and you sit with him. \"This is my post. Somebody has\n"
+                    "to face outward.\" Eyes shine in the trees, and wink out.\n"
+                    "\"All these years I've watched the dark so the rest could\n"
+                    "watch the flames.\" He shifts over half a pace. \"First\n"
+                    "time anyone's come and looked the same way I'm looking.\"")),
             loves=(items.MEAD, items.JELLIED_EEL, items.PICKLES, items.BOLETE_BROTH,
                    items.JERKY),                       # family-matched: any jerky pleases the hunter
             likes=(items.HONEY, items.CAVE_MUSHROOM), dislikes=(items.STONE,),
@@ -2959,6 +3295,19 @@ def camp_npcs() -> list[NPC]:
                               "Best thing I ever did. Don't tell my mother I said so."),
                           (6, "You come and go from the whole Vale — the towns, the sea,\n"
                               "the deeps. Tell me about it, by the fire? I want to see it all.")),
+            heart_events=(
+                (4, "Sorrel drags you behind the woodpile to see a hatchet-mark\n"
+                    "on a birch. \"My first. Rowan says it's too shallow and\n"
+                    "Burl says it's crooked.\" A fierce, anxious look. \"But it's\n"
+                    "MINE. You've seen real things — the deeps, the sea. Is it\n"
+                    "any good?\" You say it's a start, and a true one. Sorrel\n"
+                    "breathes out. \"A start. Right. I can work with that.\""),
+                (7, "Sorrel has a pack half-filled by the fire, and unpacks it\n"
+                    "as you watch. \"I was going. To see all of it, like you do\n"
+                    "— the towns, the sea.\" A boot goes back under the cot.\n"
+                    "\"Then I thought: you see it all, and you still come back\n"
+                    "to one place. Maybe that's the trick.\" A grin. \"I'll go,\n"
+                    "one day. But I'll have a mark here to come home to.\"")),
             loves=(items.RASPBERRY, items.HONEY, items.CHANTERELLE, items.BERRY_PIE),
             likes=(items.BOLETE, items.WOOD, items.FIBER), dislikes=(items.COAL,),
             gifts=(items.RASPBERRY, items.FIBER),
@@ -2984,6 +3333,19 @@ def solo_npcs() -> list[NPC]:
                               "it knows your step now — and it lets you through!"),
                           (6, "Deep in my heart there's a hum and a humming —\n"
                               "the bees know a friend, and they know when he's coming!")),
+            heart_events=(
+                (4, "Yew crooks a finger and leads you, soft-footed, to a hollow oak that\n"
+                    "hums like a kettle. Bees crawl golden over his bare arms, and yours.\n"
+                    "\"Still as a stone now, and breathe like the clover —\n"
+                    "they're learning your name, and they'll learn it all over!\n"
+                    "Never a sting, from this day till you're grey:\n"
+                    "the bees keep a friend, and a friend's what you'll stay!\""),
+                (8, "Yew stops at a sapling, staked and ringed with white stones, no\n"
+                    "taller than your knee. For once he speaks slowly.\n"
+                    "\"Fell one and plant twain — so the old pledge was spoken;\n"
+                    "but this is a third, and no pledge and no token:\n"
+                    "I set it for you, on the day the wood knew you.\n"
+                    "A hundred years on, may its green shade renew you!\"")),
             loves=(items.WOOD, items.TIMBER_PLANK, items.CHANTERELLE, items.MUSHROOM_STEW),
             likes=(items.BOLETE, items.FIBER, items.RASPBERRY),
             dislikes=(items.STONE, items.COAL),
