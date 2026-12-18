@@ -315,6 +315,14 @@ def befriend(state: GameState, npc: NPC, points: int) -> None:
 
 
 def talk(state: GameState, npc: NPC) -> str:
+    """Talk to `npc` and hear what they say (see `converse`)."""
+    return converse(state, npc)[0]
+
+
+def converse(state: GameState, npc: NPC) -> tuple[str, bool]:
+    """Talk to `npc`: what they say, and whether it is a heart scene. A scene
+    is a moment of its own — a shopkeeper doesn't deliver one over the
+    counter as a greeting, so the caller needs to know which it got."""
     first = not npc.talked_today
     npc.met = True
     if first:
@@ -325,7 +333,13 @@ def talk(state: GameState, npc: NPC) -> str:
         befriend(state, npc, gain)
     scene = _heart_event(state, npc)         # a once-per-tier scripted moment
     if scene:
-        return scene
+        return scene, True
+    return _small_talk(state, npc, first), False
+
+
+def _small_talk(state: GameState, npc: NPC, first: bool) -> str:
+    """The everyday line: a birthday, a festival nibble, a friend's gift or
+    recipe on the day's first word, else the weather-wise's lore or a blurb."""
     if first and is_birthday(state, npc):   # it's their day, and they'll tell you
         return _BIRTHDAY_LINES[sum(map(ord, npc.name)) % len(_BIRTHDAY_LINES)]
     if first:

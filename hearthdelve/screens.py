@@ -331,12 +331,21 @@ class PlayScreen(Screen):
             npc = village.npc_near(state)
             if npc is None:
                 state.log.add("There's no one here to talk to.", C.DIM)
-            elif village.npc_shop(state, npc):
-                # every shopkeeper still gets the daily greeting (friendship,
-                # festival treats, heart gifts), then trades
-                ui.push(ShopScreen(npc, village.talk(state, npc)))
             else:
-                ui.push(DialogueScreen(npc, village.talk(state, npc)))
+                keeps_shop = bool(village.npc_shop(state, npc))
+                line, scene = village.converse(state, npc)
+                if keeps_shop and not scene:
+                    # every shopkeeper still gets the daily greeting (friendship,
+                    # festival treats, heart gifts), then trades
+                    ui.push(ShopScreen(npc, line))
+                else:
+                    # A heart scene is a moment, not a greeting: the counter's
+                    # window is narrower than the scene was written for, and
+                    # it broke into half-lines above the price list. It gets
+                    # the dialogue window, and the counter waits behind it.
+                    if keeps_shop:
+                        ui.push(ShopScreen(npc, ""))
+                    ui.push(DialogueScreen(npc, line))
         elif cmd == "gift":
             npc = village.npc_near(state)
             if npc is None:
