@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import random
 
+from .. import words
 from ..engine import constants as C
 from ..entities import items
 from ..world import tile
@@ -522,7 +523,7 @@ def use_tool(state: GameState) -> dict | None:
     if item is items.FISHING_ROD and state.world.tile_at(tx, ty).kind == "water":
         threat = _threat_near(state)
         if threat is not None:                    # your choice — it won't wait on the fish
-            state.log.add(f"You cast with a {threat.name.lower()} lurking near — "
+            state.log.add(f"You cast with {words.a(threat.name.lower())} lurking near — "
                           "it will have its chance at you.", C.WARN_COLOR)
         ctx = fishing.begin(state, tx, ty)
         return {"fishing": ctx} if ctx else None
@@ -631,7 +632,7 @@ def use_tool(state: GameState) -> dict | None:
     if seconds >= LONG_ACTION_SECONDS:
         near = _threats_near(state)
         if near:                                  # your choice: it won't wait while you work
-            state.log.add(f"You set to work with a {near[0].name.lower()} close by — "
+            state.log.add(f"You set to work with {words.a(near[0].name.lower())} close by — "
                           "it won't wait on you.", C.WARN_COLOR)
         else:
             state.log.add(f"You set to work with the {item.name.lower()}...", C.DIM)
@@ -980,7 +981,7 @@ def _grab(state: GameState, where: list):
             _herbarium_bonus(state, item, q)
             skills.gain(state, "Foraging", 12 if tk == "glowcap" else 8)
             star = (" " + skills.stars(q)) if q else ""
-            state.log.add(f"You gather a {item.name.lower()}{star}.", col)
+            state.log.add(f"You gather {words.a(item.name.lower())}{star}.", col)
             turns.advance_time(state, C.HARVEST_COST[1])
             if stealing:
                 land.penalize(state, gx, gy, "harvest")
@@ -1486,7 +1487,7 @@ def _notable_nearby(state: GameState, ignore: frozenset = frozenset(),
             continue                                   # behind rock: you can't know it's there
         if _is_friendly(state, m) and id(m) in ignore:
             continue                                   # a grazing beast we ran past
-        return f"a {m.name.lower()} is nearby"
+        return f"{words.a(m.name.lower())} is nearby"
     if not tiles:
         return ""
     for dx in (-1, 0, 1):
@@ -1510,7 +1511,7 @@ def _blocker_name(state: GameState, x: int, y: int) -> str:
     """Name of whoever/whatever is standing on (x, y) — for run-stop messages."""
     m = combat.mob_at(state, x, y)
     if m is not None:
-        return f"a {m.name.lower()}"
+        return words.a(m.name.lower())
     if not state.world.is_dungeon:
         from . import husbandry
         a = husbandry.animal_at(state, x, y)

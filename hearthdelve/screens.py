@@ -18,6 +18,7 @@ import time
 
 import tcod.event
 
+from . import words
 from .engine import constants as C
 from .engine import codex, rendering
 from .entities import items
@@ -146,7 +147,7 @@ class PlayScreen(Screen):
             # there when you chose to start doesn't: it just gets its turns.
             threat = cmds.new_threat(state, self.busy_ctx.get("ack", frozenset()))
             if threat is not None:
-                state.log.add(f"You break off — a {threat.name.lower()} is too close!",
+                state.log.add(f"You break off — {words.a(threat.name.lower())} is too close!",
                               C.WARN_COLOR)
                 self.busy_ctx = None
             elif state.player.hp <= 0:               # it had its turns, and they told
@@ -297,7 +298,7 @@ class PlayScreen(Screen):
             if farming.can_sleep(state):
                 farming.sleep(state)
             elif cmds._threat_near(state) is not None:
-                state.log.add(f"Not with a {cmds._threat_near(state).name.lower()} so near.", C.DIM)
+                state.log.add(f"Not with {words.a(cmds._threat_near(state).name.lower())} so near.", C.DIM)
             elif farming.can_sleep_rough(state):
                 pct = round(farming.ROUGH_REST * 100)
                 ui.push(ConfirmScreen(
@@ -615,7 +616,7 @@ class InventoryScreen(Screen):
     def _do_drop(self, state, it, q, ql) -> None:
         state.player.inventory.remove(it, q, quality=ql)
         state.log.add(f"You toss out {q} {it.name.lower()}." if q > 1
-                      else f"You toss out a {it.name.lower()}.", C.DIM)
+                      else f"You toss out {words.a(it.name.lower())}.", C.DIM)
         self.sel = min(self.sel, max(0, len(self._visible(state)) - 1))
 
 

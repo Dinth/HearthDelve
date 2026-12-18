@@ -6,6 +6,7 @@ in-game time; the player loads/collects by interacting (g) while facing them.
 """
 from __future__ import annotations
 
+from .. import words
 from ..data import content
 from ..data.content import MACHINES, Recipe
 from ..engine import constants as C
@@ -317,11 +318,11 @@ def _place_machine(state: GameState, kind: str) -> bool:
     if state.world.is_dungeon:
         # Machines (and the animals a coop would house) live only on the farm;
         # placed underground they'd be lost when the floor re-rolls.
-        state.log.add(f"You can only set down a {MACHINES[kind].name.lower()} on the surface.", C.DIM)
+        state.log.add(f"You can only set down {words.a(MACHINES[kind].name.lower())} on the surface.", C.DIM)
         return False
     if state.world is not state.surface:
         # The Westreach is too far to tend — nothing left out there would keep.
-        state.log.add(f"Too far from home — a {MACHINES[kind].name.lower()} needs "
+        state.log.add(f"Too far from home — {words.a(MACHINES[kind].name.lower())} needs "
                       "tending. Set it up back in the Vale.", C.DIM)
         return False
     tx, ty = p.x + p.facing[0], p.y + p.facing[1]
@@ -340,7 +341,7 @@ def _place_machine(state: GameState, kind: str) -> bool:
         return False
     state.world.machines[(tx, ty)] = Machine(kind=kind)
     land.claim(state, [(tx, ty)])
-    state.log.add(f"You set down a {MACHINES[kind].name.lower()}.")
+    state.log.add(f"You set down {words.a(MACHINES[kind].name.lower())}.")
     return True
 
 
@@ -465,7 +466,7 @@ def _buy_treat(state: GameState) -> bool:
     rng = _r.Random(state.seed * 3319 + state.day * 613 + buys)
     treat = rng.choice((items.CANDIED_FRUIT, items.COOKIES, items.SAUSAGE_ROLL))
     p.inventory.add(treat, 1)
-    state.log.add(f"You buy a {treat.name.lower()}, warm off the stall.", (222, 200, 150))
+    state.log.add(f"You buy {words.a(treat.name.lower())}, warm off the stall.", (222, 200, 150))
     return True
 
 

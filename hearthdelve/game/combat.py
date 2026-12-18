@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import random
 
+from .. import words
 from ..data import content
 from ..engine import constants as C
 from ..entities import items
@@ -702,7 +703,7 @@ def _try_summon(state: GameState, m) -> None:
             w.monsters.append(minion)
             m.summon_cd = 3
             if w.visible is not None and w.visible[m.x, m.y]:
-                state.log.add(f"The {m.name.lower()} calls up a {minion.name.lower()}!",
+                state.log.add(f"The {m.name.lower()} calls up {words.a(minion.name.lower())}!",
                               (200, 170, 210))
             return
 

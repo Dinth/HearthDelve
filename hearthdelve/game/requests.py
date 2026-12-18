@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 import random
 
+from .. import words
 from ..data import content
 from ..engine import constants as C
 from ..entities import items
@@ -189,7 +190,7 @@ def _new_request(state: GameState, rng) -> dict | None:
     item = rng.choice(pool)
     qty = _qty_for(item.value, rng)
     gold = int(math.ceil(item.value * qty * rng.uniform(1.5, 2.0) / 5.0)) * 5
-    want = f"{qty} {item.name}" if qty > 1 else f"a {item.name}"
+    want = f"{qty} {item.name}" if qty > 1 else words.a(item.name)
     return {"npc": npc.name, "item": item.name, "qty": qty, "gold": gold,
             "expires": state.day + rng.randint(5, 9),
             "flavor": _FLAVOR.get(npc.role, _FLAVOR_DEFAULT).format(want=want)}

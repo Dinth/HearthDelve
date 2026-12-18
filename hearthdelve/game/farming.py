@@ -9,6 +9,7 @@ import random
 
 import numpy as np
 
+from .. import words
 from ..data import content
 from ..data.content import SEED_TO_CROP
 from ..engine import constants as C
@@ -149,7 +150,7 @@ def plant_tree(state: GameState, x: int, y: int, sapling: Item) -> None:
     state.bump("trees_planted")
     turns.advance_time(state, C.PLANT_COST[1])
     state.player.energy = max(0, state.player.energy - C.PLANT_COST[0])
-    state.log.add(f"You plant a {tdef.name.lower()} sapling. It will take days to grow.")
+    state.log.add(f"You plant {words.a(tdef.name.lower() + ' sapling')}. It will take days to grow.")
 
 
 def pick_tree(state: GameState, x: int, y: int) -> bool:
@@ -166,7 +167,7 @@ def pick_tree(state: GameState, x: int, y: int) -> bool:
     tree.has_fruit = False
     tree.refruit_in = random.randint(4, 6)          # bears again in a few days (jittered)
     skills.gain(state, "Foraging", 10)
-    state.log.add(f"You pick a {tree.fruit.name.lower()}.", (180, 230, 160))
+    state.log.add(f"You pick {words.a(tree.fruit.name.lower())}.", (180, 230, 160))
     state.player.energy = max(0, state.player.energy - C.HARVEST_COST[0])
     turns.advance_time(state, C.HARVEST_COST[1])
     return True
@@ -242,12 +243,12 @@ def harvest(state: GameState, x: int, y: int) -> bool:
         # dry morning after a harvest only leaves it thirsty.
         if not plot.watered:
             plot.thirst = -1
-        state.log.add(f"You harvest a {crop.produce.name.lower()}. It will fruit again.", (180, 230, 160))
+        state.log.add(f"You harvest {words.a(crop.produce.name.lower())}. It will fruit again.", (180, 230, 160))
     else:
         del state.world.crops[(x, y)]
         state.log.add(f"You cut {measures} measures of {crop.produce.name.lower()}!"
                       if measures > 1 else
-                      f"You harvest a {crop.produce.name.lower()}!", (180, 230, 160))
+                      f"You harvest {words.a(crop.produce.name.lower())}!", (180, 230, 160))
     state.player.energy = max(0, state.player.energy - C.HARVEST_COST[0])
     turns.advance_time(state, C.HARVEST_COST[1])
     return True
@@ -806,7 +807,7 @@ def _save_seed(state: GameState, plot) -> None:
         plot.cross = ""
     elif plot.crop in content.HYBRIDS and random.random() < HYBRID_SEED_BACK:
         state.player.inventory.add(plot.crop.seed, 1)
-        state.log.add(f"  It bred true — you save a {plot.crop.seed.name.lower()[:-1]}.",
+        state.log.add(f"  It bred true — you save {words.a(plot.crop.seed.name.lower()[:-1])}.",
                       (190, 220, 150))
 
 

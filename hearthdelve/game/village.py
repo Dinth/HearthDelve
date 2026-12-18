@@ -5,6 +5,7 @@ import bisect
 import random
 from dataclasses import dataclass
 
+from .. import words
 from ..data import content
 from ..engine import constants as C
 from ..entities import items
@@ -456,10 +457,10 @@ def _festival_treat(state: GameState, npc: NPC):
     name = fest[1][0].upper() + fest[1][1:]
     # Log it too: a shop greeting opens the trade panel, which may not surface
     # the line, and a once-per-festival treat must never be silently pocketed.
-    state.log.add(f"{npc.name} presses a {treat.name.lower()} on you for the {fest[1]}.",
+    state.log.add(f"{npc.name} presses {words.a(treat.name.lower())} on you for the {fest[1]}.",
                   (232, 200, 120))
     return (f"\"{name}! So glad you came,\" says {npc.name}.\n"
-            f"\"Here — a {treat.name.lower()} for the day. Enjoy!\"")
+            f"\"Here — {words.a(treat.name.lower())} for the day. Enjoy!\"")
 
 
 def _heart_reward(state: GameState, npc: NPC):
@@ -483,11 +484,11 @@ def _heart_reward(state: GameState, npc: NPC):
         state.stats[key] = state.day
         gift = random.choice(npc.gifts)
         p.inventory.add(gift, 1)
-        state.log.add(f"{npc.name} gives you a {gift.name.lower()}.", (200, 220, 160))
+        state.log.add(f"{npc.name} gives you {words.a(gift.name.lower())}.", (200, 220, 160))
         if gift is items.BEE_QUEEN:
             return ("Yew cups his hands and hums low; something within them stirs:\n"
                     "\"A queen for a friend — go raise her a hall of gold!\"")
-        return (f"Yew tucks a {gift.name.lower()} into your pack with a wink:\n"
+        return (f"Yew tucks {words.a(gift.name.lower())} into your pack with a wink:\n"
                 "\"The wood shares with them as shares with the wood!\"")
 
     # One-time tokens of friendship at heart milestones, from their own pool
@@ -500,8 +501,8 @@ def _heart_reward(state: GameState, npc: NPC):
             p.inventory.add(gift, 1)
             # Log it too — the gift may arrive via a shop greeting whose panel
             # doesn't show the line.
-            state.log.add(f"{npc.name} gives you a {gift.name.lower()}.", (200, 220, 160))
-            return (f"{npc.name} presses a {gift.name.lower()} into your hands.\n"
+            state.log.add(f"{npc.name} gives you {words.a(gift.name.lower())}.", (200, 220, 160))
+            return (f"{npc.name} presses {words.a(gift.name.lower())} into your hands.\n"
                     "\"For a good friend. I mean it — take it.\"")
     return None
 
@@ -824,7 +825,7 @@ def enter_contest(state: GameState, item, ql: int, judge: NPC | None = None) -> 
         state.log.add(f"Your {entry} places {place}{'nd' if place == 2 else 'rd'} at the fair.",
                       (200, 220, 160))
         return (f"\"{place}{'nd' if place == 2 else 'rd'} place — well grown!\" says the judge,\n"
-                f"pressing a {fest[3].name.lower()} into your hands.\n"
+                f"pressing {words.a(fest[3].name.lower())} into your hands.\n"
                 f"{leader.name}'s entry edges the field this year.")
     karma.adjust(state, 1)
     state.log.add("No ribbon this year — but the entering's half the fun.", C.DIM)

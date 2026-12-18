@@ -10,6 +10,7 @@ import math
 import numpy as np
 import tcod.console
 
+from .. import words
 from . import anim
 from . import constants as C
 from . import ui
@@ -954,14 +955,14 @@ def describe(state: GameState, x: int, y: int) -> str:
                     if getattr(m, "inflicts", "") else "")
             if getattr(m, "kind", "monster") == "wildlife":
                 if m.hostile:
-                    return f"a {m.name.lower()}, riled up and coming for you!{infl}{afftail}"
+                    return f"{words.a(m.name.lower())}, riled up and coming for you!{infl}{afftail}"
                 trait = ("minds its own business — but fights back if struck"
                          if m.behavior == "defensive"
                          else "skittish; it bolts if you get too close")
-                return f"a {m.name.lower()} — {trait}.{infl}{afftail}"
+                return f"{words.a(m.name.lower())} — {trait}.{infl}{afftail}"
             tier = f" (level {m.level})" if getattr(m, "level", 1) > 1 else ""
             elite = " An elite: tougher, and a richer kill." if getattr(m, "elite", "") else ""
-            return (f"a {m.name.lower()}{tier} — HP {m.hp}/{m.max_hp}, DV {m.dv}, PV {m.pv}."
+            return (f"{words.a(m.name.lower())}{tier} — HP {m.hp}/{m.max_hp}, DV {m.dv}, PV {m.pv}."
                     f"{elite}{infl}{afftail} Bump it to attack.")
     for npc in state.world.npcs:
         if (npc.x, npc.y) == (x, y) and seen:
@@ -1020,8 +1021,8 @@ def describe(state: GameState, x: int, y: int) -> str:
             return (f"a young {tree.name.lower()} sapling — "
                     f"{'bears next season' if td <= 1 else f'~{td} days to bear'}.")
         if tree.has_fruit:
-            return f"a {tree.name.lower()} tree, heavy with fruit — pick it (g){theft}."
-        return f"a {tree.name.lower()} tree; bears fruit in {tree.season}."
+            return f"{words.a(tree.name.lower() + ' tree')}, heavy with fruit — pick it (g){theft}."
+        return f"{words.a(tree.name.lower() + ' tree')}; bears fruit in {tree.season}."
     m = state.world.machines.get((x, y))
     if m is not None:
         from ..data.content import MACHINES
@@ -1079,7 +1080,7 @@ def describe(state: GameState, x: int, y: int) -> str:
             "cave":  "a lightless underground pool. Pale things live in it.",
         }[water_kind(state, x, y)]
     if t.kind == "tree":
-        return f"a {t.name} tree — passable. Chop it with an axe for wood."
+        return f"{words.a(t.name + ' tree')} — passable. Chop it with an axe for wood."
     if t.kind == "foliage":
         return "dense foliage blocking the way. Clear it with a machete (Space)."
     if t.kind == "shrub":
@@ -1088,7 +1089,7 @@ def describe(state: GameState, x: int, y: int) -> str:
         from ..data.content import SHRUB_FRUIT
         fruit = SHRUB_FRUIT.get(t.name)
         fn = fruit.name.lower() if fruit else "berry"
-        return f"a {fn} shrub, ripe — pick it (g) and it bears again; machete clears it{theft}."
+        return f"{words.a(fn + ' shrub')}, ripe — pick it (g) and it bears again; machete clears it{theft}."
     base = _TILE_DESC.get(t.name, f"{t.name.replace('_', ' ')}.")
     surf = state.surface
     if state.world is surf and surf is not None and surf.bed:

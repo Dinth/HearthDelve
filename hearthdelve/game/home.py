@@ -18,6 +18,7 @@ by "|".
 """
 from __future__ import annotations
 
+from .. import words
 from ..engine import constants as C
 from ..entities import items
 from .state import GameState
@@ -68,7 +69,7 @@ def _mount_trophy(state: GameState) -> bool:
         return False
     fresh = next((t for t in held if t.name not in up), None)
     if fresh is None:
-        state.log.add(f"A {held[0].name.lower()} hangs there already — one of each is boast "
+        state.log.add(f"{words.a(held[0].name.lower(), cap=True)} hangs there already — one of each is boast "
                       "enough.", C.DIM)
         return True
     inv.remove(fresh, 1)

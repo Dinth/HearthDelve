@@ -11,6 +11,7 @@ from __future__ import annotations
 import random
 import time
 
+from .. import words
 from ..data import content
 from ..engine import constants as C
 from ..world import tile
@@ -268,4 +269,4 @@ def resolve(state: GameState, ctx: dict, caught: bool) -> None:
     state.bump("fish_caught")
     skills.gain(state, "Fishing", 24)              # a slow, patient skill — worth more per catch
     star = (" " + skills.stars(q)) if q else ""
-    state.log.add(f"You land a {fish.name}{star}!", (150, 200, 224))
+    state.log.add(f"You land {words.a(fish.name)}{star}!", (150, 200, 224))

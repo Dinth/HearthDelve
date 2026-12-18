@@ -11,6 +11,7 @@ import math
 
 from dataclasses import dataclass
 
+from .. import words
 from ..engine import constants as C
 
 # Every crafted good is worth at least its ingredients plus this (the design's
@@ -571,7 +572,7 @@ def make_jewel(base: str, metal: str, gem, prefix: str = "") -> Item:
     val = max(1, round(bval * mat.value_mult + GEM_WORTH.get(gemkey, 0) * 0.8),
               _jewel_floor(metal, gemkey))
     it = items.register(items.Item(
-        name, glyph, "jewelry", f"A {metal} {base.lower()} set with a {gemkey}.",
+        name, glyph, "jewelry", f"{words.a(f'{metal} {base.lower()}', cap=True)} set with {words.a(gemkey)}.",
         stackable=False, value=val, material=metal, gems=(gemkey,)))
     _JEWEL_BASE[it] = base
     JEWEL_EFFECT[it] = _jewel_effect(metal, gemkey, bmult)
@@ -847,7 +848,7 @@ ARROW_FROM_ORE: dict[Item, Item] = {}
 for _ore, _tip, _d, _th, _val in _ARROW_TIPS:
     _arrow = items.register(items.Item(
         f"{_tip} Arrow", "/", "ammo",
-        f"A {_tip.lower()}-tipped arrow — hits harder than plain wood.", value=_val))
+        f"{words.a(_tip.lower() + '-tipped arrow', cap=True)} — hits harder than plain wood.", value=_val))
     AMMO[_arrow] = AmmoStat("arrow", _d, _th)
     ARROW_FROM_ORE[_ore] = _arrow
 

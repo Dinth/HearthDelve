@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import random
 
+from .. import words
 from ..engine import constants as C
 from ..world import tile
 from .state import GameState
@@ -105,7 +106,7 @@ def _eat_crops(state: GameState, m) -> bool:
         plot = state.world.crops.get((cx, cy))
         if plot is not None and not plot.dead and not scarecrow_guards(state.world, cx, cy):
             del state.world.crops[(cx, cy)]
-            _notice(state, m, f"A {m.name.lower()} nibbles your {plot.crop.name.lower()} to the ground!",
+            _notice(state, m, f"{words.a(m.name.lower(), cap=True)} nibbles your {plot.crop.name.lower()} to the ground!",
                     (224, 170, 110))
             return True
     return False
@@ -120,7 +121,7 @@ def _eat_berries(state: GameState, m) -> bool:
             state.world.tiles[bx, by] = tile.SHRUB
             from . import farming                    # stripped bushes re-berry, same as picking
             farming.schedule_berry_regrow(state, bx, by, btile)
-            _notice(state, m, f"A {m.name.lower()} strips a berry shrub bare.", (200, 170, 120))
+            _notice(state, m, f"{words.a(m.name.lower(), cap=True)} strips a berry shrub bare.", (200, 170, 120))
             return True
     return False
 
@@ -162,7 +163,7 @@ def _raid_hive(state: GameState, m, hx: int, hy: int) -> bool:
         return False
     # a bear tears into the hive, setting the colony's honey-making right back
     mac.ready_at = state.abs_minutes + 480
-    _notice(state, m, f"A {m.name.lower()} raids your beehive for honey!", (228, 150, 110))
+    _notice(state, m, f"{words.a(m.name.lower(), cap=True)} raids your beehive for honey!", (228, 150, 110))
     return True
 
 

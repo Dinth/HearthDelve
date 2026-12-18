@@ -46,7 +46,7 @@ class TestOnlySeenCreaturesStopARun(unittest.TestCase):
         p = st.player
         st.world.monsters.append(Mob("Ash Wolf", "w", (200, 200, 200), 20, 20, 2, "chase",
                                      p.x + 2, p.y, kind="wildlife", hostile=True))
-        self.assertEqual(commands._notable_nearby(st, tiles=False), "a ash wolf is nearby")
+        self.assertEqual(commands._notable_nearby(st, tiles=False), "an ash wolf is nearby")
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
+from .. import words
 from ..data.content import MACHINES
 from ..engine import constants as C
 from ..entities import items
@@ -329,7 +330,7 @@ def new_day(state: GameState) -> None:
             lucky = fed and not a.sick and random.random() < spec.produce_chance
             a.produce_ready = a.produce_ready or lucky
             if not was_adult:              # just grew up — announce it even on a hungry morning
-                state.log.add(f"{a.name} the {spec.young_name} has grown into a {spec.grown_name}.",
+                state.log.add(f"{a.name} the {spec.young_name} has grown into {words.a(spec.grown_name)}.",
                               (200, 220, 160))
     if hungry:
         state.log.add(f"{hungry} of your animals went hungry — fork straw into the trough (g)!",
