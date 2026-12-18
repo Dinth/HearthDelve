@@ -3016,7 +3016,11 @@ def village_npcs() -> dict[str, list[NPC]]:
                         "but never shown the place. Folk would dig.\" The spade stays planted.\n"
                         "\"You wouldn't. Some things you cut round, and are glad of.\"")),
                 loves=(items.MEAD, items.PICKLES, items.COAL, items.SAUTEED_MUSH),
-                likes=(items.WOOD, items.JAM), dislikes=(items.RUBY, items.DIAMOND)),
+                likes=(items.WOOD, items.JAM), dislikes=(items.RUBY, items.DIAMOND),
+                # What the spade turns up: bog-wood the peat has kept sound for
+                # an age, and now and then an antler shed before the fen was fen.
+                gifts=(items.WOOD, items.ANTLER),
+                bio="Fenwick's peat-cutter; slow-spoken, and keeps the fen's hearths warm."),
             NPC("Willa", "w", (196, 184, 168), shop=None, role="trader",
                 blurbs=("I take the fen's goods up the causeway to the towns —\n"
                         "peat, physic, smoked eel — and bring back what we can't grow.",
